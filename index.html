@@ -657,13 +657,16 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
   }
 }
 
-.completed-target-drug .completed-drug-name{font-weight:800;font-size:1.02rem;color:var(--blue);white-space:normal;text-align:left}
+/* v1.0.31: wrap long new-adoption medicine names instead of showing an inner horizontal scrollbar. */
+#tab-cases .completed-target-drug .completed-drug-name{display:block;width:100%;max-width:100%;min-width:0;padding:0;font-weight:800;font-size:1rem;line-height:1.35;color:var(--blue);text-align:left;white-space:normal;overflow:visible;overflow-x:visible;overflow-y:visible;text-overflow:clip;scrollbar-width:none;-webkit-overflow-scrolling:auto;overflow-wrap:anywhere;word-break:normal}
+#tab-cases .completed-target-drug .completed-drug-name.medium{font-size:.9rem}
+#tab-cases .completed-target-drug .completed-drug-name.long{font-size:.82rem}
 </style>
 <!-- v1.0.28: show case status cards only on dashboard/cases/purchases; exclude completed info-share items from summary counts. -->
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.30</span></div></div></header>
+<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.31</span></div></div></header>
 <div class="quick-fab-wrap" role="group" aria-label="共通操作"><button type="button" id="syncFab" class="sync-fab" aria-label="共有データを今すぐ同期">↻　同期</button><button type="button" id="homeFab" class="home-fab" aria-label="ホーム（ダッシュボード）に戻る"><span class="home-fab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button></div>
 <main class="wrap">
 <nav class="nav" aria-label="メインメニュー"><button class="active" data-tab="dashboard">⌂　ホーム</button><button data-tab="cases">◈　対応案件</button><button data-tab="purchases">▣　臨時購入</button><button data-tab="supplyTodos">☑　情報共有</button><button data-tab="history">◷　意思決定履歴</button><button data-tab="settings">⚙　データ管理</button></nav>
@@ -869,7 +872,7 @@ function renderCases(){
  table.classList.toggle('cases-completed-table',completed);
  if(completed){
   table.querySelector('thead').innerHTML='<tr><th>対応完了日</th><th>新規採用薬</th><th>定数</th><th>在庫カード作成</th><th>備考</th><th>操作</th></tr>';
-  $('#casesTable').innerHTML=list.length?list.map(c=>{const target=String(c.selectedAlternative||'').trim();const candidates=getAlternativeNamesForDisplay(c);const targetLabel=target|| (candidates.length?`候補：${candidates.join('、')}`:'代替薬未決定');return `<tr><td>${fmtDate(completionDate(c))}</td><td><div class="completed-target-drug"><button type="button" class="case-link completed-drug-name" data-edit-case="${esc(c.id)}" title="${esc(targetLabel)}" aria-label="${esc(targetLabel)}を編集">${esc(targetLabel)}</button></div><div class="subline">切替前：${esc(c.drugName||'未入力')}</div></td><td class="completed-constant-cell"><div class="completed-value">${esc(String(c.constantStock||'').trim()||'—')}</div></td><td>${stockCardStatusBadge(c)}</td><td><div class="completed-value">${esc(String(c.notes||'').trim()||'—')}</div></td><td><button class="btn small" data-edit-case="${esc(c.id)}">編集</button></td></tr>`}).join(''):'<tr><td colspan="6"><div class="empty">完了した対応案件はありません。</div></td></tr>';
+  $('#casesTable').innerHTML=list.length?list.map(c=>{const target=String(c.selectedAlternative||'').trim();const candidates=getAlternativeNamesForDisplay(c);const targetLabel=target|| (candidates.length?`候補：${candidates.join('、')}`:'代替薬未決定');return `<tr><td>${fmtDate(completionDate(c))}</td><td><div class="completed-target-drug"><button type="button" class="case-link completed-drug-name ${targetLabel.length>35?'long':targetLabel.length>22?'medium':''}" data-edit-case="${esc(c.id)}" title="${esc(targetLabel)}" aria-label="${esc(targetLabel)}を編集">${esc(targetLabel)}</button></div><div class="subline">切替前：${esc(c.drugName||'未入力')}</div></td><td class="completed-constant-cell"><div class="completed-value">${esc(String(c.constantStock||'').trim()||'—')}</div></td><td>${stockCardStatusBadge(c)}</td><td><div class="completed-value">${esc(String(c.notes||'').trim()||'—')}</div></td><td><button class="btn small" data-edit-case="${esc(c.id)}">編集</button></td></tr>`}).join(''):'<tr><td colspan="6"><div class="empty">完了した対応案件はありません。</div></td></tr>';
   $('#caseCount').textContent=`${list.length}件表示／完了案件${all.filter(c=>c.status==='完了').length}件${cardStatus?`・在庫カード${cardStatus}`:''}`;
  }else{
   table.querySelector('thead').innerHTML='<tr><th>医薬品</th><th>期限・切替日</th><th>代替薬</th><th>見積状況</th><th>対応状況</th><th>薬事委員会決定</th><th>更新日</th><th>操作</th></tr>';
