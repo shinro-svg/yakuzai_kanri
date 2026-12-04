@@ -659,11 +659,11 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 #tab-cases .completed-target-drug .completed-drug-name.medium{font-size:.9rem}
 #tab-cases .completed-target-drug .completed-drug-name.long{font-size:.82rem}
 </style>
-<!-- v1.0.34: restore quote-status dashboard cards; master operation counts remain on the Master page. -->
+<!-- v1.0.35: restore home quick-add and define local datetime helper for master history. -->
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・マスター管理ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.34</span></div></div></header>
+<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・マスター管理ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.35</span></div></div></header>
 <div class="quick-fab-wrap" role="group" aria-label="共通操作"><button type="button" id="syncFab" class="sync-fab" aria-label="共有データを今すぐ同期">↻　同期</button><button type="button" id="homeFab" class="home-fab" aria-label="ホーム（ダッシュボード）に戻る"><span class="home-fab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button></div>
 <main class="wrap">
 <nav class="nav" aria-label="メインメニュー"><button class="active" data-tab="dashboard">⌂　ホーム</button><button data-tab="cases">◈　対応案件</button><button data-tab="masters">▣　マスター</button><button data-tab="supplyTodos">☑　情報共有</button><button data-tab="history">◷　意思決定履歴</button><button data-tab="settings">⚙　データ管理</button></nav>
@@ -748,6 +748,7 @@ const CLOUD_CONFIG_KEY='pharma_stock_cloud_config_v02';
 const CLOUD_SESSION_KEY='pharma_stock_cloud_session_v02';
 const $=s=>document.querySelector(s); const $$=s=>Array.from(document.querySelectorAll(s));
 const today=()=>new Date().toISOString().slice(0,10); const now=()=>new Date().toISOString();
+function localDateTimeValue(date=new Date()){const pad=n=>String(n).padStart(2,'0');return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;}
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-5);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=d=>d?String(d).replaceAll('-','/').slice(0,10):'—';
@@ -1053,7 +1054,7 @@ $('#exportSupplyTodos').addEventListener('click',()=>{
 });
 $$('[data-case-view]').forEach(b=>b.addEventListener('click',()=>{caseListView=b.dataset.caseView;if(caseListView==='active')$('#caseCardStatusFilter').value='';renderCases()}));
 $$('[data-supply-view]').forEach(b=>b.addEventListener('click',()=>{supplyTodoListView=b.dataset.supplyView;renderSupplyTodos()}));
-$('#addCase').addEventListener('click',()=>openCaseModal());$('#addHistoryNote').addEventListener('click',()=>openHistoryModal());$('#addMasterLog').addEventListener('click',()=>openMasterLogModal());
+$('#addCaseQuick').addEventListener('click',()=>openCaseModal());$('#addCase').addEventListener('click',()=>openCaseModal());$('#addHistoryNote').addEventListener('click',()=>openHistoryModal());$('#addMasterLog').addEventListener('click',()=>openMasterLogModal());
 $('#caseSearch').addEventListener('input',renderCases);$('#caseStatusFilter').addEventListener('change',renderCases);$('#caseStockoutFilter').addEventListener('change',renderCases);$('#caseTypeFilter').addEventListener('change',renderCases);$('#caseCardStatusFilter').addEventListener('change',renderCases);$('#stats').addEventListener('click',e=>{const card=e.target.closest('[data-dashboard-action]');if(!card)return;const action=card.dataset.dashboardAction;$('#caseSearch').value='';$('#caseTypeFilter').value='';$('#caseStatusFilter').value='';$('#caseStockoutFilter').value='';$('#caseCardStatusFilter').value='';if(action==='cases-active'){$('#caseStatusFilter').value='__active__';caseListView='active';}else if(action==='cases-quoted'){$('#caseStatusFilter').value='__quoted__';caseListView='active';}else if(action==='cases-unquoted'){$('#caseStatusFilter').value='__unquoted__';caseListView='active';}else if(action==='cases-card-pending'){caseListView='completed';$('#caseCardStatusFilter').value='未作成';}switchTab('cases');renderCases();$('#tab-cases').scrollIntoView({behavior:'smooth',block:'start'});});$('#masterSearch').addEventListener('input',renderMasterLogs);$('#masterActionFilter').addEventListener('change',renderMasterLogs);$('#historySearch').addEventListener('input',renderHistory);
 function csvEscape(v){let s=String(v??'');if(/[",\r\n]/.test(s))s='"'+s.replaceAll('"','""')+'"';return s}
 function download(name,content,type='text/csv;charset=utf-8'){const blob=new Blob(['\ufeff',content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
