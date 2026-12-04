@@ -659,24 +659,24 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 #tab-cases .completed-target-drug .completed-drug-name.medium{font-size:.9rem}
 #tab-cases .completed-target-drug .completed-drug-name.long{font-size:.82rem}
 </style>
-<!-- v1.0.33: replace temporary-purchase page with master operation log; remove vendor quote entry fields. -->
+<!-- v1.0.34: restore quote-status dashboard cards; master operation counts remain on the Master page. -->
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・マスター管理ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.33</span></div></div></header>
+<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・マスター管理ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.34</span></div></div></header>
 <div class="quick-fab-wrap" role="group" aria-label="共通操作"><button type="button" id="syncFab" class="sync-fab" aria-label="共有データを今すぐ同期">↻　同期</button><button type="button" id="homeFab" class="home-fab" aria-label="ホーム（ダッシュボード）に戻る"><span class="home-fab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button></div>
 <main class="wrap">
 <nav class="nav" aria-label="メインメニュー"><button class="active" data-tab="dashboard">⌂　ホーム</button><button data-tab="cases">◈　対応案件</button><button data-tab="masters">▣　マスター</button><button data-tab="supplyTodos">☑　情報共有</button><button data-tab="history">◷　意思決定履歴</button><button data-tab="settings">⚙　データ管理</button></nav>
-<div class="grid stats" id="stats" aria-label="ホーム・対応案件・マスターの状況カード"></div>
+<div class="grid stats" id="stats" aria-label="ホーム・対応案件・見積・在庫カードの状況"></div>
 <section id="tab-dashboard">
-<div class="section-head"><div><h2>ホーム</h2><p>優先対応が必要な案件と、マスターの開閉履歴を確認します。</p></div><div class="actions"><button class="btn primary" id="addCaseQuick">＋ 対応案件を登録</button></div></div>
+<div class="section-head"><div><h2>ホーム</h2><p>優先対応が必要な案件と見積状況を確認します。</p></div><div class="actions"><button class="btn primary" id="addCaseQuick">＋ 対応案件を登録</button></div></div>
 <div class="grid dashboard-grid"><div class="card panel"><div class="panel-title"><h3>優先対応が必要な案件</h3><button class="btn small" data-go="cases">すべて見る →</button></div><div id="urgentCases"></div></div><div class="card panel"><div class="panel-title"><h3>最近の意思決定・更新</h3><button class="btn small" data-go="history">履歴を見る →</button></div><div class="side-list" id="recentHistory"></div></div></div>
 </section>
 <section id="tab-cases" hidden>
 <div class="section-head"><div><h2>医薬品の対応案件</h2><p>経過措置・販売中止・供給問題などの対応状況と代替薬の判断を管理します。</p></div><div class="actions"><button class="btn" id="exportCases">CSV出力</button><button class="btn primary" id="addCase">＋ 対応案件を登録</button></div></div>
 <div class="subview-tabs" role="tablist" aria-label="対応案件の表示"><button type="button" class="subview-tab active" data-case-view="active" aria-selected="true">対応中一覧</button><button type="button" class="subview-tab" data-case-view="completed" aria-selected="false">完了一覧</button></div>
 <div id="caseCompletedFilters" class="toolbar active-filter-group hidden"><div class="field filter"><label for="caseCardStatusFilter">在庫カード作成状況</label><select id="caseCardStatusFilter"><option value="未作成">未作成</option><option value="作成済み">作成済み</option><option value="">すべて</option></select></div></div>
-<div class="toolbar"><div class="field search"><label for="caseSearch">キーワード検索</label><input id="caseSearch" placeholder="薬剤名、成分名、代替薬、担当者、理由など"></div><div id="caseActiveFilters" class="toolbar active-filter-group"><div class="field filter"><label for="caseStatusFilter">対応状況</label><select id="caseStatusFilter"><option value="">すべての状況</option><option value="__active__">対応中（完了以外）</option><option value="__undecided__">代替薬未決定</option><option value="__decided__">代替薬決定済み</option><option>未着手</option><option>検討中</option><option>仮決定</option><option>決定済み</option><option>切替中</option></select></div><div class="field filter"><label for="caseStockoutFilter">在庫消尽見込</label><select id="caseStockoutFilter"><option value="">すべて</option><option value="__near__">30日以内・超過</option><option value="__any__">日付登録済み</option></select></div><div class="field filter"><label for="caseTypeFilter">事象の種類</label><select id="caseTypeFilter"><option value="">すべての種類</option><option>経過措置</option><option>販売中止</option><option>限定出荷</option><option>供給停止・欠品</option><option>院内採用中止</option><option>その他</option></select></div></div></div>
+<div class="toolbar"><div class="field search"><label for="caseSearch">キーワード検索</label><input id="caseSearch" placeholder="薬剤名、成分名、代替薬、担当者、理由など"></div><div id="caseActiveFilters" class="toolbar active-filter-group"><div class="field filter"><label for="caseStatusFilter">対応状況</label><select id="caseStatusFilter"><option value="">すべての状況</option><option value="__active__">対応中（完了以外）</option><option value="__quoted__">見積済み（未完了案件）</option><option value="__unquoted__">見積未（未完了案件）</option><option value="__undecided__">代替薬未決定</option><option value="__decided__">代替薬決定済み</option><option>未着手</option><option>検討中</option><option>見積済み</option><option>見積不要</option><option>仮決定</option><option>決定済み</option><option>切替中</option></select></div><div class="field filter"><label for="caseStockoutFilter">在庫消尽見込</label><select id="caseStockoutFilter"><option value="">すべて</option><option value="__near__">30日以内・超過</option><option value="__any__">日付登録済み</option></select></div><div class="field filter"><label for="caseTypeFilter">事象の種類</label><select id="caseTypeFilter"><option value="">すべての種類</option><option>経過措置</option><option>販売中止</option><option>限定出荷</option><option>供給停止・欠品</option><option>院内採用中止</option><option>その他</option></select></div></div></div>
 <div class="table-wrap"><table class="data-table cases-table"><thead><tr><th>医薬品</th><th>期限・切替日</th><th>代替薬</th><th>対応状況</th><th>薬事委員会決定</th><th>更新日</th><th>操作</th></tr></thead><tbody id="casesTable"></tbody></table></div><div id="caseCount" class="text-sm muted" style="margin-top:9px"></div>
 </section>
 
@@ -752,7 +752,7 @@ const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slic
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=d=>d?String(d).replaceAll('-','/').slice(0,10):'—';
 const yen=n=>n===''||n===null||n===undefined||Number.isNaN(Number(n))?'—':Number(n).toLocaleString('ja-JP')+'円';
-const statusList=['未着手','検討中','仮決定','決定済み','切替中','完了'];
+const statusList=['未着手','検討中','見積済み','見積不要','仮決定','決定済み','切替中','完了'];
 let caseListView='active';
 let supplyTodoListView='active';
 const caseTypes=['経過措置','販売中止','限定出荷','供給停止・欠品','院内採用中止','その他'];
@@ -777,7 +777,7 @@ function switchTab(name){$$('.nav button').forEach(b=>{b.classList.toggle('activ
 function goHome(){switchTab('dashboard');window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 $('#brandHome').addEventListener('click',e=>{e.preventDefault();goHome()});$('#homeFab').addEventListener('click',goHome);
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.go)));
-function pillStatus(s){let c='gray';if(['未着手'].includes(s))c='red';else if(['検討中','仮決定','切替中'].includes(s))c='amber';else if(['決定済み'].includes(s))c='blue';else if(['完了'].includes(s))c='green';return `<span class="pill ${c}">${esc(s||'未設定')}</span>`}
+function pillStatus(s){let c='gray';if(['未着手'].includes(s))c='red';else if(['検討中','仮決定','切替中'].includes(s))c='amber';else if(['見積済み','見積不要','決定済み'].includes(s))c='blue';else if(['完了'].includes(s))c='green';return `<span class="pill ${c}">${esc(s||'未設定')}</span>`}
 function pillType(s){return `<span class="pill gray">${esc(s||'未設定')}</span>`}
 function caseAdoptionBadge(c){const v=['正式採用','臨時採用'].includes(c?.adoptionType)?c.adoptionType:'未設定';if(v==='未設定')return '<span class="case-adoption-badge">採用区分：未設定</span>';return `<span class="case-adoption-badge ${v==='正式採用'?'official':'temporary'}">${esc(v)}</span>`}
 function stockCardStatusBadge(c){const v=c?.stockCardStatus==='作成済み'?'作成済み':'未作成';return `<span class="case-stockcard-status ${v==='作成済み'?'created':'pending'}">${v}</span>`}
@@ -790,7 +790,7 @@ function completionDate(item){const value=String(item?.completedAt||item?.update
 function caseAlternativeSummary(c){const selected=String(c?.selectedAlternative||'').trim();if(selected)return selected;return getAlternativeNamesForDisplay(c).join('、')||'未登録'}
 function alternativeDrugPrice(c,index){const row=Array.isArray(c?.alternativeQuotes)?c.alternativeQuotes[index-1]:null;const flat=c?.[`quoteAlt${index}DrugPrice`];const value=flat!==undefined&&flat!==null?flat:(row?.drugPrice??row?.listedPrice??'');return String(value??'').trim()}
 
-function caseSortPriority(a,b){const pr=c=>c.status==='完了'?9:(!hasAlternativeDecision(c)?0:c.status==='未着手'?1:c.status==='検討中'?2:c.status==='仮決定'?3:c.status==='決定済み'?4:c.status==='切替中'?5:6);const p=pr(a)-pr(b);if(p!==0)return p;return (a.deadline||a.stockoutDate||'9999').localeCompare(b.deadline||b.stockoutDate||'9999')}
+function caseSortPriority(a,b){const pr=c=>c.status==='完了'?9:(!hasAlternativeDecision(c)?0:c.status==='未着手'?1:c.status==='検討中'?2:(['見積済み','見積不要'].includes(c.status))?3:c.status==='仮決定'?4:c.status==='決定済み'?5:c.status==='切替中'?6:7);const p=pr(a)-pr(b);if(p!==0)return p;return (a.deadline||a.stockoutDate||'9999').localeCompare(b.deadline||b.stockoutDate||'9999')}
 
 function applyResponsiveTableLabels(root=document){
   root.querySelectorAll('table.data-table').forEach(table=>{
@@ -805,13 +805,13 @@ function applyResponsiveTableLabels(root=document){
 
 function renderDashboard(){
  const active=state.cases.filter(c=>c.status!=='完了');
- const masterOpened=(state.masterLogs||[]).filter(x=>x.action==='開いた').length;
- const masterClosed=(state.masterLogs||[]).filter(x=>x.action==='閉じた').length;
+ const quoted=active.filter(c=>['見積済み','見積不要'].includes(c.status));
+ const unquoted=active.filter(c=>!['見積済み','見積不要'].includes(c.status));
  const stockCardsPending=state.cases.filter(c=>c.status==='完了'&&(c.stockCardStatus||'未作成')==='未作成').length;
  const statItems=[
   {label:'対応中の案件',value:active.length,hint:'完了以外の案件',tone:'',action:'cases-active'},
-  {label:'マスターを開いた',value:masterOpened,hint:'記録された開放履歴',tone:'',action:'masters-opened'},
-  {label:'マスターを閉じた',value:masterClosed,hint:'記録された閉鎖履歴',tone:'',action:'masters-closed'},
+  {label:'見積済み',value:quoted.length,hint:'対応状況が「見積済み」または「見積不要」の未完了案件',tone:'',action:'cases-quoted'},
+  {label:'見積未',value:unquoted.length,hint:'対応状況が「見積済み」「見積不要」以外の未完了案件',tone:'red',action:'cases-unquoted'},
   {label:'在庫カード作成',value:stockCardsPending,hint:'完了案件のうち在庫カードが未作成の案件',tone:'',action:'cases-card-pending'}
  ];
  $('#stats').innerHTML=statItems.map(item=>{const content=`<div class="label">${esc(item.label)}</div><div class="value ${item.tone}">${item.value}</div><div class="hint">${esc(item.hint)}<span class="stat-arrow" aria-hidden="true">　›</span></div>`;return `<button type="button" class="card stat stat-link" data-dashboard-action="${item.action}" aria-label="${esc(item.label)}の該当一覧を開く">${content}</button>`}).join('');
@@ -849,7 +849,7 @@ function renderCases(){
   const isDone=c.status==='完了';
   if(completed?(!isDone||(cardStatus&&((c.stockCardStatus||'未作成')!==cardStatus))):isDone)return false;
   const hay=[c.drugName,c.ingredient,c.strength,c.type,c.adoptionType,c.constantStock,c.stockCardStatus,c.alternatives,c.selectedAlternative,c.prescriptionMasterStatus,c.ptCommitteeDecision?'薬事委員会決定事項あり':'薬事委員会決定事項なし',c.owner,c.decisionMaker,c.decisionReason,c.notes,...(c.alternativeQuotes||[]).flatMap(r=>[r.name,r.drugPrice]),...Array.from({length:4},(_,i)=>alternativeDrugPrice(c,i+1))].join(' ').toLowerCase();
-  const statusMatch=!status||(status==='__active__'&&c.status!=='完了')||c.status===status;
+  const statusMatch=!status||(status==='__active__'&&c.status!=='完了')||(status==='__quoted__'&&c.status!=='完了'&&['見積済み','見積不要'].includes(c.status))||(status==='__unquoted__'&&c.status!=='完了'&&!['見積済み','見積不要'].includes(c.status))||c.status===status;
   const stockoutDays=daysUntilDate(c.stockoutDate);const stockoutMatch=!stockoutFilter||(stockoutFilter==='__near__'&&c.status!=='完了'&&stockoutDays!==null&&stockoutDays<=30)||(stockoutFilter==='__any__'&&stockoutDays!==null);
   return (!q||hay.includes(q))&&(completed||statusMatch&&(!type||c.type===type)&&stockoutMatch);
  }).sort((a,b)=>completed?completionDate(b).localeCompare(completionDate(a)):caseSortPriority(a,b));
@@ -1054,7 +1054,7 @@ $('#exportSupplyTodos').addEventListener('click',()=>{
 $$('[data-case-view]').forEach(b=>b.addEventListener('click',()=>{caseListView=b.dataset.caseView;if(caseListView==='active')$('#caseCardStatusFilter').value='';renderCases()}));
 $$('[data-supply-view]').forEach(b=>b.addEventListener('click',()=>{supplyTodoListView=b.dataset.supplyView;renderSupplyTodos()}));
 $('#addCase').addEventListener('click',()=>openCaseModal());$('#addHistoryNote').addEventListener('click',()=>openHistoryModal());$('#addMasterLog').addEventListener('click',()=>openMasterLogModal());
-$('#caseSearch').addEventListener('input',renderCases);$('#caseStatusFilter').addEventListener('change',renderCases);$('#caseStockoutFilter').addEventListener('change',renderCases);$('#caseTypeFilter').addEventListener('change',renderCases);$('#caseCardStatusFilter').addEventListener('change',renderCases);$('#stats').addEventListener('click',e=>{const card=e.target.closest('[data-dashboard-action]');if(!card)return;const action=card.dataset.dashboardAction;$('#caseSearch').value='';$('#caseTypeFilter').value='';$('#caseStatusFilter').value='';$('#caseStockoutFilter').value='';$('#caseCardStatusFilter').value='';if(action==='cases-active'){$('#caseStatusFilter').value='__active__';caseListView='active';}else if(action==='cases-card-pending'){caseListView='completed';$('#caseCardStatusFilter').value='未作成';}if(action==='masters-opened'||action==='masters-closed'){switchTab('masters');$('#masterActionFilter').value=action==='masters-opened'?'開いた':'閉じた';renderMasterLogs();return;}switchTab('cases');renderCases();$('#tab-cases').scrollIntoView({behavior:'smooth',block:'start'});});$('#masterSearch').addEventListener('input',renderMasterLogs);$('#masterActionFilter').addEventListener('change',renderMasterLogs);$('#historySearch').addEventListener('input',renderHistory);
+$('#caseSearch').addEventListener('input',renderCases);$('#caseStatusFilter').addEventListener('change',renderCases);$('#caseStockoutFilter').addEventListener('change',renderCases);$('#caseTypeFilter').addEventListener('change',renderCases);$('#caseCardStatusFilter').addEventListener('change',renderCases);$('#stats').addEventListener('click',e=>{const card=e.target.closest('[data-dashboard-action]');if(!card)return;const action=card.dataset.dashboardAction;$('#caseSearch').value='';$('#caseTypeFilter').value='';$('#caseStatusFilter').value='';$('#caseStockoutFilter').value='';$('#caseCardStatusFilter').value='';if(action==='cases-active'){$('#caseStatusFilter').value='__active__';caseListView='active';}else if(action==='cases-quoted'){$('#caseStatusFilter').value='__quoted__';caseListView='active';}else if(action==='cases-unquoted'){$('#caseStatusFilter').value='__unquoted__';caseListView='active';}else if(action==='cases-card-pending'){caseListView='completed';$('#caseCardStatusFilter').value='未作成';}switchTab('cases');renderCases();$('#tab-cases').scrollIntoView({behavior:'smooth',block:'start'});});$('#masterSearch').addEventListener('input',renderMasterLogs);$('#masterActionFilter').addEventListener('change',renderMasterLogs);$('#historySearch').addEventListener('input',renderHistory);
 function csvEscape(v){let s=String(v??'');if(/[",\r\n]/.test(s))s='"'+s.replaceAll('"','""')+'"';return s}
 function download(name,content,type='text/csv;charset=utf-8'){const blob=new Blob(['\ufeff',content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function exportCsv(keys,rows,name){download(name,[keys.map(k=>csvEscape(k[0])).join(','),...rows.map(r=>keys.map(k=>csvEscape(r[k[1]])).join(','))].join('\r\n'))}
