@@ -657,7 +657,7 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
   }
 }
 
-/* v1.0.31: wrap long new-adoption medicine names instead of showing an inner horizontal scrollbar. */
+/* v1.0.32: wrap long new-adoption medicine names instead of showing an inner horizontal scrollbar. */
 #tab-cases .completed-target-drug .completed-drug-name{display:block;width:100%;max-width:100%;min-width:0;padding:0;font-weight:800;font-size:1rem;line-height:1.35;color:var(--blue);text-align:left;white-space:normal;overflow:visible;overflow-x:visible;overflow-y:visible;text-overflow:clip;scrollbar-width:none;-webkit-overflow-scrolling:auto;overflow-wrap:anywhere;word-break:normal}
 #tab-cases .completed-target-drug .completed-drug-name.medium{font-size:.9rem}
 #tab-cases .completed-target-drug .completed-drug-name.long{font-size:.82rem}
@@ -666,7 +666,7 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.31</span></div></div></header>
+<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.32</span></div></div></header>
 <div class="quick-fab-wrap" role="group" aria-label="共通操作"><button type="button" id="syncFab" class="sync-fab" aria-label="共有データを今すぐ同期">↻　同期</button><button type="button" id="homeFab" class="home-fab" aria-label="ホーム（ダッシュボード）に戻る"><span class="home-fab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button></div>
 <main class="wrap">
 <nav class="nav" aria-label="メインメニュー"><button class="active" data-tab="dashboard">⌂　ホーム</button><button data-tab="cases">◈　対応案件</button><button data-tab="purchases">▣　臨時購入</button><button data-tab="supplyTodos">☑　情報共有</button><button data-tab="history">◷　意思決定履歴</button><button data-tab="settings">⚙　データ管理</button></nav>
@@ -904,7 +904,7 @@ function openSupplyTodoModal(id=null){
  </div>
  <div class="form-section">流通状況・根拠情報</div><div class="form-grid">
  ${selectField('流通上の状況','supplyIssueType',supplyIssueTypes,t.supplyIssueType||'限定出荷')}<div class="field full supply-period-field"><div class="supply-period-title">流通上の問題が発生する期間</div><div class="supply-period-inputs"><div class="field"><label for="f_supplyIssueStartDate">開始日</label><input id="f_supplyIssueStartDate" name="supplyIssueStartDate" type="date" value="${val({v:t.supplyIssueStartDate||''},'v')}"></div><span class="supply-period-separator" aria-hidden="true">～</span><div class="field"><label for="f_supplyIssueEndDate">終了日</label><input id="f_supplyIssueEndDate" name="supplyIssueEndDate" type="date" value="${val({v:t.supplyIssueEndDate||''},'v')}"></div></div><small>開始日・終了日を入力してください。継続中、または終了日が未定の場合は終了日を空欄にします。</small></div>${inputField('問題を把握した日','issueDetectedDate',t.issueDetectedDate||today(),'date')}${inputField('最新の情報確認日','lastConfirmedDate',t.lastConfirmedDate||today(),'date')}${inputField('情報源URL','sourceUrl',t.sourceUrl||'','url')}
- ${textareaField('具体的な流通状況・理由','supplyDetails',t.supplyDetails||'','full')}${textareaField('メーカー・卸からの案内、供給見通し','supplyOutlook',t.supplyOutlook||'','full')}
+ ${textareaField('具体的な流通状況・DI情報など','supplyDetails',t.supplyDetails||'','full')}${textareaField('メーカー・卸からの案内、供給見通し','supplyOutlook',t.supplyOutlook||'','full')}
  </div>
  <div class="form-section">当院の年間処方実績</div><div class="form-grid">
  ${inputField('集計期間（開始日）','annualPeriodFrom',t.annualPeriodFrom||'','date')}${inputField('集計期間（終了日）','annualPeriodTo',t.annualPeriodTo||'','date')}${inputField('年間処方人数（人）','annualPrescriptionCount',t.annualPrescriptionCount??'','number','min="0" step="1" inputmode="numeric"')}${inputField('年間処方数量','annualPrescriptionQuantity',t.annualPrescriptionQuantity??'','number','min="0" step="any" inputmode="decimal"')}${inputField('数量の単位','annualQuantityUnit',t.annualQuantityUnit||'','text','placeholder="錠、包、本など"')}
@@ -969,7 +969,7 @@ function renderSupplyTodos(){
  }).join('');
  if(completed){
   const rows=list.map(t=>{const genreLabel=['流通状況','DI情報'].includes(t.infoGenre)?t.infoGenre:'流通状況';const issue=[t.supplyIssueType,t.supplyDetails,t.supplyOutlook?`供給見通し：${t.supplyOutlook}`:''].filter(Boolean).join('\n');return `<tr><td>${fmtDate(completionDate(t))}</td><td><span class="todo-info-genre${genreLabel==='DI情報'?' di':' distribution'}">${esc(genreLabel)}</span></td><td><button class="case-link" data-edit-todo="${esc(t.id)}">${esc(t.drugName||'未入力')}</button></td><td>${esc(t.targetScope||'未設定')}</td><td><div class="completed-value">${esc(issue||'—')}</div></td><td><div class="completed-value">${esc(t.alternativePlan||'—')}</div></td><td><button class="btn small" data-edit-todo="${esc(t.id)}">編集</button></td></tr>`}).join('');
-  $('#supplyTodoList').innerHTML=rows?`<div class="table-wrap"><table class="data-table completed-supply-table"><thead><tr><th>完了日</th><th>情報ジャンル</th><th>医薬品名</th><th>採用区分</th><th>具体的な流通状況・理由</th><th>代替薬候補・対応案</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty card">完了した情報共有はありません。</div>';
+  $('#supplyTodoList').innerHTML=rows?`<div class="table-wrap"><table class="data-table completed-supply-table"><thead><tr><th>完了日</th><th>情報ジャンル</th><th>医薬品名</th><th>採用区分</th><th>具体的な流通状況・DI情報など</th><th>代替薬候補・対応案</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty card">完了した情報共有はありません。</div>';
  }else{
   $('#supplyTodoList').innerHTML=cards||'<div class="empty card">該当する情報共有はありません。<br><span class="text-sm">「情報を追加」から登録してください。</span></div>';
  }
