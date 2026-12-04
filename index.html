@@ -656,15 +656,15 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 }
 
 </style>
-<!-- v1.0.27: shared dashboard cards, stock-card tracking, and adoption classification. -->
+<!-- v1.0.28: show case status cards only on dashboard/cases/purchases; exclude completed info-share items from summary counts. -->
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.27</span></div></div></header>
+<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.28</span></div></div></header>
 <div class="quick-fab-wrap" role="group" aria-label="共通操作"><button type="button" id="syncFab" class="sync-fab" aria-label="共有データを今すぐ同期">↻　同期</button><button type="button" id="homeFab" class="home-fab" aria-label="ホーム（ダッシュボード）に戻る"><span class="home-fab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button></div>
 <main class="wrap">
 <nav class="nav" aria-label="メインメニュー"><button class="active" data-tab="dashboard">⌂　ホーム</button><button data-tab="cases">◈　対応案件</button><button data-tab="purchases">▣　臨時購入</button><button data-tab="supplyTodos">☑　情報共有</button><button data-tab="history">◷　意思決定履歴</button><button data-tab="settings">⚙　データ管理</button></nav>
-<div class="grid stats" id="stats" aria-label="全ページ共通の状況カード"></div>
+<div class="grid stats" id="stats" aria-label="ホーム・対応案件・臨時購入の状況カード"></div>
 <section id="tab-dashboard">
 <div class="section-head"><div><h2>ホーム</h2><p>優先対応が必要な案件と、臨時購入の状況を確認します。</p></div><div class="actions"><button class="btn" id="addPurchaseQuick">＋ 臨時購入を記録</button><button class="btn primary" id="addCaseQuick">＋ 対応案件を登録</button></div></div>
 <div class="grid dashboard-grid"><div class="card panel"><div class="panel-title"><h3>優先対応が必要な案件</h3><button class="btn small" data-go="cases">すべて見る →</button></div><div id="urgentCases"></div></div><div class="card panel"><div class="panel-title"><h3>最近の意思決定・更新</h3><button class="btn small" data-go="history">履歴を見る →</button></div><div class="side-list" id="recentHistory"></div></div></div>
@@ -730,7 +730,7 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 </div>
 
 </section>
-<div class="footer">薬剤部ナレッジ管理 v1.0.27｜運用版・スマホ／PC対応</div>
+<div class="footer">薬剤部ナレッジ管理 v1.0.28｜運用版・スマホ／PC対応</div>
 </main>
 </div>
 
@@ -779,7 +779,7 @@ function logEvent(type,drugName,relatedId,summary,reason='',actor='未入力') {
 let toastTimer;
 function toast(s){const t=$('#toast');t.textContent=s;t.style.opacity='1';t.style.transform='translate(-50%,0)';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.style.opacity='0';t.style.transform='translate(-50%,20px)'},3600)}
 function saveAndRender(msg){persist();renderAll();if(isCloudReady()){setCloudStatus('● 同期中', '変更を共有データベースへ保存しています。');queueCloudSave(msg);}else if(msg)toast(msg+'（この端末に保存）')}
-function switchTab(name){$$('.nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===name);if(b.dataset.tab===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$$('main section[id^="tab-"]').forEach(s=>s.hidden=s.id!=='tab-'+name);if(name==='dashboard')renderDashboard();if(name==='cases')renderCases();if(name==='purchases')renderPurchases();if(name==='supplyTodos')renderSupplyTodos();if(name==='history')renderHistory();}
+function switchTab(name){$$('.nav button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===name);if(b.dataset.tab===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#stats').classList.toggle('hidden',['supplyTodos','history','settings'].includes(name));$$('main section[id^="tab-"]').forEach(s=>s.hidden=s.id!=='tab-'+name);if(name==='dashboard')renderDashboard();if(name==='cases')renderCases();if(name==='purchases')renderPurchases();if(name==='supplyTodos')renderSupplyTodos();if(name==='history')renderHistory();}
 function goHome(){switchTab('dashboard');window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 $('#brandHome').addEventListener('click',e=>{e.preventDefault();goHome()});$('#homeFab').addEventListener('click',goHome);
 $$('.nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.go)));
@@ -934,9 +934,9 @@ function renderSupplyTodos(){
  const list=all.filter(t=>{if(completed?t.status!=='完了':t.status==='完了')return false;const text=[t.infoGenre||'流通状況',t.drugName,t.ingredient,t.company,t.yjCode,t.targetScope,t.supplyIssueType,t.supplyIssueStartDate,t.supplyIssueEndDate,t.supplyDetails,t.supplyOutlook,t.alternativePlan,t.nextAction,t.assignedTo,t.notes,t.sourceUrl].join(' ').toLowerCase();const itemGenre=['流通状況','DI情報'].includes(t.infoGenre)?t.infoGenre:'流通状況';return (!q||text.includes(q))&&(!genre||itemGenre===genre)&&(completed||statusMatch(t))&&(!priority||t.priority===priority)&&masterMatch(t)}).sort((a,b)=>{if(completed){const byDone=completionDate(b).localeCompare(completionDate(a));if(byDone)return byDone;}const ca=String(a.lastConfirmedDate||'').trim(),cb=String(b.lastConfirmedDate||'').trim();if(ca!==cb){if(!ca)return 1;if(!cb)return -1;const byConfirm=cb.localeCompare(ca);if(byConfirm)return byConfirm;}const ua=String(a.updatedAt||a.createdAt||''),ub=String(b.updatedAt||b.createdAt||'');const byUpdate=ub.localeCompare(ua);if(byUpdate)return byUpdate;return String(a.drugName||'').localeCompare(String(b.drugName||''),'ja')});
  const getTodoGenre=t=>['流通状況','DI情報'].includes(t.infoGenre)?t.infoGenre:'流通状況';
  const open=all.filter(t=>t.status!=='完了');
- const distributionCount=all.filter(t=>getTodoGenre(t)==='流通状況').length;
- const diCount=all.filter(t=>getTodoGenre(t)==='DI情報').length;
- const masterPending=all.filter(isAlternativeMasterPending).length;
+ const distributionCount=open.filter(t=>getTodoGenre(t)==='流通状況').length;
+ const diCount=open.filter(t=>getTodoGenre(t)==='DI情報').length;
+ const masterPending=open.filter(isAlternativeMasterPending).length;
  $('#supplyTodoSummary').innerHTML=`<button type="button" class="todo-summary-item todo-summary-link" data-todo-action="open" aria-label="未完了To Doの一覧を表示"><div class="k">未完了 To Do</div><div class="v">${open.length}</div><div class="muted text-sm">完了以外を表示 →</div></button><button type="button" class="todo-summary-item todo-summary-link" data-todo-action="distribution" aria-label="流通状況の情報を表示"><div class="k">流通状況</div><div class="v">${distributionCount}</div><div class="muted text-sm">流通状況の情報を表示 →</div></button><button type="button" class="todo-summary-item todo-summary-link" data-todo-action="di" aria-label="DI情報を表示"><div class="k">DI情報</div><div class="v">${diCount}</div><div class="muted text-sm">DI情報を表示 →</div></button><button type="button" class="todo-summary-item todo-summary-link" data-todo-action="master-pending" aria-label="代替薬マスターが必要で未作成のTo Doを表示"><div class="k">代替薬マスター未作成</div><div class="v" style="color:var(--red)">${masterPending}</div><div class="muted text-sm">必要かつ未作成・作成中 →</div></button>`;
  const cards=list.map(t=>{
   const period=(t.annualPeriodFrom||t.annualPeriodTo)?`${fmtDate(t.annualPeriodFrom)} ～ ${fmtDate(t.annualPeriodTo)}`:'集計期間未入力';
