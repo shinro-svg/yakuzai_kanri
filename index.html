@@ -587,6 +587,7 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 
 /* v1.0.27: case adoption and stock-card status labels. */
 /* v1.0.29: stock-card queue defaults to uncreated and highlights replacement drug. */
+/* v1.0.30: rename completed-list replacement column and widen notes on desktop. */
 .case-adoption-badge{display:inline-flex;align-items:center;margin-top:5px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.35;border:1px solid #cbd8e1;background:#f2f6f8;color:#4c6473}
 .case-adoption-badge.official{border-color:#a9d2bd;background:#edf8f1;color:#176b47}
 .case-adoption-badge.temporary{border-color:#f0d39b;background:#fff7e7;color:#855b08}
@@ -599,22 +600,22 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 @media (min-width: 641px) {
   #tab-cases table.cases-completed-table {
     width: 100%;
-    min-width: 1210px;
+    min-width: 1180px;
     table-layout: fixed;
   }
   #tab-cases table.cases-completed-table th:nth-child(1) { width: 120px; }
   #tab-cases table.cases-completed-table th:nth-child(2) { width: 350px; }
   #tab-cases table.cases-completed-table th:nth-child(3) { width: 70px; }
   #tab-cases table.cases-completed-table th:nth-child(4) { width: 145px; }
-  #tab-cases table.cases-completed-table th:nth-child(5) { width: 200px; }
-  #tab-cases table.cases-completed-table th:nth-child(6) { width: 240px; }
+  #tab-cases table.cases-completed-table th:nth-child(5) { width: 400px; }
+  #tab-cases table.cases-completed-table th:nth-child(6) { width: 95px; }
   #tab-cases table.cases-completed-table th:nth-child(7) { width: 85px; }
   #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(1) { width: 120px; }
   #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(2) { width: 350px; }
   #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(3) { width: 70px; }
   #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(4) { width: 145px; }
-  #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(5) { width: 200px; }
-  #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(6) { width: 240px; }
+  #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(5) { width: 400px; }
+  #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(6) { width: 95px; }
   #tab-cases table.cases-completed-table tbody#casesTable td:nth-child(7) { width: 85px; }
   #tab-cases table.cases-completed-table tbody#casesTable td.completed-constant-cell {
     white-space: nowrap;
@@ -662,7 +663,7 @@ button,.btn,.nav button,.stat-link{touch-action:manipulation;-webkit-tap-highlig
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.29</span></div></div></header>
+<header class="topbar"><div class="top-inner"><a class="brand brand-home" id="brandHome" href="#home" aria-label="薬剤部ナレッジ管理：ホームへ戻る"><div><h1>薬剤部ナレッジ管理</h1><div class="subhead">医薬品変更・供給問題・臨時購入の共有ツール</div></div></a><div class="header-status"><span class="pill white" id="cloudStatus">● 共有DB未設定</span><span class="pill white">v1.0.30</span></div></div></header>
 <div class="quick-fab-wrap" role="group" aria-label="共通操作"><button type="button" id="syncFab" class="sync-fab" aria-label="共有データを今すぐ同期">↻　同期</button><button type="button" id="homeFab" class="home-fab" aria-label="ホーム（ダッシュボード）に戻る"><span class="home-fab-icon" aria-hidden="true">⌂</span><span>ホーム</span></button></div>
 <main class="wrap">
 <nav class="nav" aria-label="メインメニュー"><button class="active" data-tab="dashboard">⌂　ホーム</button><button data-tab="cases">◈　対応案件</button><button data-tab="purchases">▣　臨時購入</button><button data-tab="supplyTodos">☑　情報共有</button><button data-tab="history">◷　意思決定履歴</button><button data-tab="settings">⚙　データ管理</button></nav>
@@ -867,7 +868,7 @@ function renderCases(){
  const table=$('#casesTable').closest('table');
  table.classList.toggle('cases-completed-table',completed);
  if(completed){
-  table.querySelector('thead').innerHTML='<tr><th>対応完了日</th><th>在庫カード対象薬（代替薬）</th><th>定数</th><th>在庫カード作成</th><th>備考</th><th>操作</th></tr>';
+  table.querySelector('thead').innerHTML='<tr><th>対応完了日</th><th>新規採用薬</th><th>定数</th><th>在庫カード作成</th><th>備考</th><th>操作</th></tr>';
   $('#casesTable').innerHTML=list.length?list.map(c=>{const target=String(c.selectedAlternative||'').trim();const candidates=getAlternativeNamesForDisplay(c);const targetLabel=target|| (candidates.length?`候補：${candidates.join('、')}`:'代替薬未決定');return `<tr><td>${fmtDate(completionDate(c))}</td><td><div class="completed-target-drug"><button type="button" class="case-link completed-drug-name" data-edit-case="${esc(c.id)}" title="${esc(targetLabel)}" aria-label="${esc(targetLabel)}を編集">${esc(targetLabel)}</button></div><div class="subline">切替前：${esc(c.drugName||'未入力')}</div></td><td class="completed-constant-cell"><div class="completed-value">${esc(String(c.constantStock||'').trim()||'—')}</div></td><td>${stockCardStatusBadge(c)}</td><td><div class="completed-value">${esc(String(c.notes||'').trim()||'—')}</div></td><td><button class="btn small" data-edit-case="${esc(c.id)}">編集</button></td></tr>`}).join(''):'<tr><td colspan="6"><div class="empty">完了した対応案件はありません。</div></td></tr>';
   $('#caseCount').textContent=`${list.length}件表示／完了案件${all.filter(c=>c.status==='完了').length}件${cardStatus?`・在庫カード${cardStatus}`:''}`;
  }else{
